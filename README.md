@@ -2,7 +2,7 @@
 
 The site for NYM Technologies Limited, a software company in Kano, Nigeria.
 
-React, TypeScript and Vite. Styles are in `src/index.css`.
+React, TypeScript and Vite. The hero is a three.js scene, loaded separately so it doesn't hold up the page.
 
 ## Run it
 
@@ -17,13 +17,12 @@ npm run dev
 
 | To change | Edit |
 | --- | --- |
-| Contact details, products, services, clients, FAQ | `src/content.ts` |
+| Phone, email, address, app links, clients, services | `src/content.ts` |
 | Home page sections | `src/sections/` |
 | About, Contact and 404 pages | `src/pages/` |
-| Product phone screens (sample data) | `src/components/PhoneScreen.tsx` |
-| Hero grid layout for each screen size | the `wide`, `medium` and `small` layouts in `src/sections/Hero.tsx` |
-| Colours and spacing | the variables at the top of `src/index.css` |
+| The 3D devices | `src/scene/devices.ts` |
+| Colours, type and layout | `src/index.css` |
+
+App screens in `src/assets/screens` come from NYM's App Store and Google Play listings and the MyGradeCard sign-in page. Replace a file with a newer screenshot of the same shape to update it. `hero.webp` is shown when a browser can't draw 3D.
 
 The contact form opens the visitor's email app with the message filled in. It does not send anything itself.
-
-Photos in `src/assets/photos` are from Unsplash.

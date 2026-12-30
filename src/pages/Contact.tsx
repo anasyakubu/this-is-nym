@@ -1,7 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import { FiArrowRight, FiMail, FiPhone } from "react-icons/fi";
-import developers from "../assets/photos/developers.webp";
 import { company, services } from "../content";
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
@@ -64,18 +62,16 @@ export default function Contact() {
 
   return (
     <section className="contact wrap">
-      <aside>
-        <img src={developers} alt="Two developers working through code together" />
-        <div>
-          <a href={`mailto:${company.email}`}><FiMail aria-hidden="true" />{company.email}</a>
-          <a href={company.phoneHref}><FiPhone aria-hidden="true" />{company.phone}</a>
-        </div>
-      </aside>
-      <div className="contact-main">
+      <div className="contact-side">
         <h1>Start a project</h1>
-        <p className="contact-lede">
-          Fill this in and your email app opens with the message ready to send.
-        </p>
+        <p>The quickest way to reach us is to call.</p>
+        <a className="contact-phone" href={company.phoneHref}>{company.phone}</a>
+        <address>{company.address.map((l) => <span key={l}>{l}</span>)}</address>
+        <a className="link" href={`mailto:${company.email}`}>{company.email}</a>
+      </div>
+      <div className="contact-main">
+        <h2>Or write to us</h2>
+        <p>Fill this in and your email app opens with the message ready to send.</p>
         <form ref={form} onSubmit={submit} noValidate>
           <fieldset>
             <legend>What do you need?</legend>
@@ -111,14 +107,11 @@ export default function Contact() {
             {problem("email")}
           </div>
           <div className="field">
-            <label htmlFor="message">What slows your team down?</label>
+            <label htmlFor="message">What do you need built?</label>
             <textarea id="message" name="message" rows={5} {...describe("message")} />
             {problem("message")}
           </div>
-          <button type="submit" className="pill pill-ink">
-            Open in email
-            <span className="pill-badge" aria-hidden="true"><FiArrowRight /></span>
-          </button>
+          <button type="submit" className="button">Open in email</button>
         </form>
         <div role="status">
           {brief && (
@@ -128,7 +121,7 @@ export default function Contact() {
                 copy the message and send it to {company.email}.
               </p>
               <pre>{brief}</pre>
-              <button type="button" className="text-link" onClick={copy}>Copy message</button>
+              <button type="button" className="link" onClick={copy}>Copy message</button>
             </div>
           )}
         </div>

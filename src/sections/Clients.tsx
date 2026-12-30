@@ -2,19 +2,24 @@ import { clients } from "../content";
 
 export default function Clients() {
   return (
-    <section className="clients" aria-labelledby="clients-title">
-      <h2 id="clients-title">Organisations we've worked with</h2>
-      <div className="marquee">
-        {[0, 1].map((copy) => (
-          <ul key={copy} aria-hidden={copy === 1}>
-            {clients.map((c) => (
-              <li key={c.name}>
-                <img src={c.logo} alt={copy === 0 ? c.name : ""} data-fill={c.fill} />
-              </li>
-            ))}
-          </ul>
+    <section id="clients" className="clients wrap">
+      <h2>Who we've built for</h2>
+      <ul>
+        {clients.map((c) => (
+          <li key={c.name}>
+            <img src={c.logo} alt="" loading="lazy" />
+            <div>
+              <h3>{c.name}</h3>
+              {c.kind && <p>{c.kind}</p>}
+              {c.portal && (
+                <a className="link" href={c.portal} target="_blank" rel="noreferrer">
+                  Open their portal
+                </a>
+              )}
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
