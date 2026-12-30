@@ -1,4 +1,6 @@
-import TileField from "../components/TileField";
+import code from "../assets/photos/code.webp";
+import developers from "../assets/photos/developers.webp";
+import meeting from "../assets/photos/meeting.webp";
 import CallToAction from "../sections/CallToAction";
 
 const beliefs = [
@@ -19,40 +21,41 @@ const beliefs = [
 export default function About() {
   return (
     <>
-      <section className="about-head wrap">
-        <h1>A software company from Kano, building for the rest of Nigeria.</h1>
-        <p className="lede">
-          NYM Technologies Limited builds custom software, websites, AI tools and robotics. Some of
-          it belongs to our clients. Some of it, like MyGradeCard and KiddoAlert, is ours.
+      <section className="about-head wrap centre">
+        <h1>A software company from Kano</h1>
+        <p>
+          NYM Technologies Limited builds custom software, websites, AI tools and robotics for
+          organisations across Nigeria, along with products of its own.
         </p>
       </section>
-      <section className="about-kano">
-        <div className="wrap about-kano-grid">
-          <TileField className="about-art" scene="pyramids" ground="sparse" tile={24} />
-          <div>
-            <h2>This site is made of Kano</h2>
-            <p>
-              Kano has dyed cloth in indigo pits for more than five hundred years. In the last
-              century its groundnuts were stacked in pyramids tall enough to become the city's
-              postcard.
-            </p>
-            <p>
-              The deep blue and the gold here come from those two trades. The triangle comes from
-              our logo. Small pieces, stacked carefully, are how we build software as well.
-            </p>
-          </div>
+      <div className="about-photos wrap">
+        <img src={developers} alt="Two developers working through code together" />
+        <img src={code} alt="Someone writing code on a laptop" />
+        <img src={meeting} alt="A team meeting around a long table" />
+      </div>
+      <section className="wrap split about-story">
+        <h2>We build for clients, and for ourselves</h2>
+        <div>
+          <p>
+            Schools, clinics, a fashion house and other businesses have come to us with a problem and
+            left with software that solves it.
+          </p>
+          <p>
+            In between, we made MyGradeCard, KiddoAlert, Proptter and Mall84. Running your own
+            products teaches you what clients live with after launch day.
+          </p>
         </div>
       </section>
-      <section className="beliefs wrap">
+      <section className="wrap beliefs">
         <h2>How we like to work</h2>
-        <dl>
+        <div>
           {beliefs.map((b) => (
-            <div key={b.name}>
-              <dt>{b.name}</dt>
-              <dd>{b.text}</dd>
-            </div>
+            <article key={b.name}>
+              <h3>{b.name}</h3>
+              <p>{b.text}</p>
+            </article>
           ))}
-        </dl>
+        </div>
       </section>
       <CallToAction />
     </>

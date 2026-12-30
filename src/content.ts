@@ -11,7 +11,14 @@ import smileCare from "./assets/clients/smile-care.webp";
 import okUnited from "./assets/clients/ok-united.webp";
 import nail from "./assets/clients/nail.webp";
 import reset from "./assets/clients/reset.webp";
-import type { SceneName } from "./lib/scenes";
+import classroom from "./assets/photos/classroom.webp";
+import clinic from "./assets/photos/clinic.webp";
+import shop from "./assets/photos/shop.webp";
+import house from "./assets/photos/house.webp";
+import warehouse from "./assets/photos/warehouse.webp";
+import servers from "./assets/photos/servers.webp";
+import meeting from "./assets/photos/meeting.webp";
+import code from "./assets/photos/code.webp";
 
 export const company = {
   name: "NYM Technologies Limited",
@@ -22,110 +29,116 @@ export const company = {
 };
 
 export type Product = {
-  id: string;
+  id: "mygradecard" | "kiddoalert" | "proptter" | "mall84";
   name: string;
-  scene: SceneName;
   logo: string;
-  short: string;
+  title: string;
   text: string;
-  tone: "indigo" | "vat" | "ice" | "gold";
+  /** Short notes shown either side of the phone. */
+  notes: [string, string];
 };
 
 export const products: Product[] = [
   {
     id: "mygradecard",
     name: "MyGradeCard",
-    scene: "cap",
     logo: mygradecard,
-    short: "School management",
-    text: "A school management system. Staff keep student records and results in one place, so there is less paperwork at the end of term.",
-    tone: "indigo",
+    title: "Run the school from one place",
+    text: "Student records, results and report cards in one system, so the end of term means less paperwork.",
+    notes: ["Teachers enter scores once.", "Report cards add themselves up."],
   },
   {
     id: "kiddoalert",
     name: "KiddoAlert",
-    scene: "shield",
     logo: kiddoalert,
-    short: "Arrival alerts for parents",
-    text: "Tells parents when their child arrives at school and when they leave, so nobody has to call the office to ask.",
-    tone: "vat",
+    title: "Know they got there",
+    text: "Tells parents when their child arrives at school and when they leave.",
+    notes: ["Parents hear the moment it happens.", "No calls to the school office."],
   },
   {
     id: "proptter",
     name: "Proptter",
-    scene: "house",
     logo: proptter,
-    short: "Property",
-    text: "Our property platform, made for the people who list homes and the people looking for one.",
-    tone: "ice",
+    title: "Property, listed properly",
+    text: "A property platform for the people who list homes and the people looking for one.",
+    notes: ["Listings with the details up front.", "Contact the agent from the page."],
   },
   {
     id: "mall84",
     name: "Mall84",
-    scene: "bag",
     logo: mall84,
-    short: "Online shopping",
+    title: "Many shops, one checkout",
     text: "Our online mall, where shops sell and customers buy in one place.",
-    tone: "gold",
+    notes: ["Shops manage their own shelves.", "One basket across the mall."],
   },
 ];
 
-export type Service = {
-  id: string;
-  name: string;
-  scene: SceneName;
-  text: string;
-};
-
-export const services: Service[] = [
+export const services = [
   {
     id: "software",
     name: "Custom software",
-    scene: "code",
-    text: "Systems made for how your organisation already works: school records, attendance, inventory, bookings, payments. You stop bending your process to fit someone else's app.",
+    text: "Attendance, inventory, bookings, payments, records. Systems made for how your team already works.",
   },
   {
     id: "web",
     name: "Websites and web apps",
-    scene: "browser",
-    text: "Fast sites that load on a phone with a weak connection, and web apps your team can use from any browser.",
+    text: "Fast on a phone with a weak connection, and usable from any browser.",
   },
   {
     id: "ai",
     name: "Artificial intelligence",
-    scene: "spark",
-    text: "Tools that read documents, answer routine questions and spot patterns in the data you already keep. If a simpler tool would do the job, we'll say so.",
+    text: "Tools that read documents, answer routine questions and find patterns in data you already keep.",
   },
   {
     id: "robotics",
     name: "Robotics",
-    scene: "robot",
-    text: "Hardware and the software that drives it, for work that is repetitive, precise or better done by a machine.",
+    text: "Machines and the software that drives them, for work that is repetitive or precise.",
   },
   {
     id: "consultancy",
     name: "Consultancy",
-    scene: "talk",
-    text: "A second opinion before you spend. We review the system you have, plan the one you need and help you choose between building and buying.",
+    text: "A second opinion before you spend: what to build, what to buy and what to leave alone.",
   },
 ];
 
+export const sectors = [
+  { name: "Schools", photo: classroom, alt: "A teacher at a blackboard with students at their desks" },
+  { name: "Clinics", photo: clinic, alt: "A dentist showing a patient an X-ray on a screen" },
+  { name: "Shops", photo: shop, alt: "Shirts and jackets on display in a clothing shop" },
+  { name: "Property", photo: house, alt: "A two-storey house with a pool under a blue sky" },
+  { name: "Stock and storage", photo: warehouse, alt: "Shelves of boxes in a large warehouse" },
+  { name: "IT teams", photo: servers, alt: "An engineer with a laptop beside a row of servers" },
+  { name: "Offices", photo: meeting, alt: "A team meeting around a long table" },
+  { name: "Software teams", photo: code, alt: "Someone writing code on a laptop" },
+];
+
 export const steps = [
+  { name: "Listen", text: "We learn how the work is done today and where it gets stuck." },
+  { name: "Plan", text: "You get a written scope: what we'll build, in what order, at what cost." },
+  { name: "Build", text: "Short stages, each one shown to you, so changes happen early." },
+  { name: "Stay", text: "We train your team, fix what comes up and keep improving it." },
+];
+
+export const questions = [
   {
-    name: "Listen",
-    text: "We learn how the work is done today, who does it and where it gets stuck.",
+    q: "What do you need from me to start?",
+    a: "A description of the problem in your own words. If you have spreadsheets, forms or an older system, bring those too. They tell us more than a specification.",
   },
   {
-    name: "Plan",
-    text: "You get a written scope: what we'll build, in what order and what it costs.",
+    q: "How much will it cost?",
+    a: "It depends on what you need, so we price each project after the first conversation. You see the scope and the cost in writing before any work begins.",
   },
   {
-    name: "Build",
-    text: "We build in short stages and show you each one, so changes happen early.",
+    q: "Can you work with the system we already have?",
+    a: "Often, yes. We review it first and tell you whether it makes more sense to extend it, connect to it or replace it.",
   },
   {
-    name: "Stay",
-    text: "After launch we train your team, fix what comes up and keep improving it.",
+    q: "Can my school or business use one of your products instead?",
+    a: "If MyGradeCard, KiddoAlert, Proptter or Mall84 already does the job, we'll tell you. It's usually quicker than building from scratch.",
+  },
+  {
+    q: "What happens after launch?",
+    a: "We train the people who will use it, fix problems as they come up and plan the next improvements with you.",
   },
 ];
 

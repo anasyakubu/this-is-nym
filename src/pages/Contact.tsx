@@ -1,12 +1,10 @@
 import { useRef, useState, type FormEvent } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import TileField from "../components/TileField";
+import { FiArrowRight, FiMail, FiPhone } from "react-icons/fi";
+import developers from "../assets/photos/developers.webp";
 import { company, services } from "../content";
-import { palettes } from "../lib/scenes";
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
-
-const BOX = { x: 0.5, y: 0.5, w: 0.74, h: 0.74 };
 
 export default function Contact() {
   const [service, setService] = useState(services[0]);
@@ -65,16 +63,18 @@ export default function Contact() {
     );
 
   return (
-    <section className="contact">
-      <div className="contact-art">
-        <TileField scene={service.scene} palette={palettes.onDark} tile={26} box={BOX} />
-      </div>
+    <section className="contact wrap">
+      <aside>
+        <img src={developers} alt="Two developers working through code together" />
+        <div>
+          <a href={`mailto:${company.email}`}><FiMail aria-hidden="true" />{company.email}</a>
+          <a href={company.phoneHref}><FiPhone aria-hidden="true" />{company.phone}</a>
+        </div>
+      </aside>
       <div className="contact-main">
         <h1>Start a project</h1>
-        <p className="lede">
-          Fill this in and your email app opens with the message ready to send. Or write to{" "}
-          <a href={`mailto:${company.email}`}>{company.email}</a>, or call{" "}
-          <a href={company.phoneHref}>{company.phone}</a>.
+        <p className="contact-lede">
+          Fill this in and your email app opens with the message ready to send.
         </p>
         <form ref={form} onSubmit={submit} noValidate>
           <fieldset>
@@ -115,7 +115,10 @@ export default function Contact() {
             <textarea id="message" name="message" rows={5} {...describe("message")} />
             {problem("message")}
           </div>
-          <button type="submit" className="btn">Open in email</button>
+          <button type="submit" className="pill pill-ink">
+            Open in email
+            <span className="pill-badge" aria-hidden="true"><FiArrowRight /></span>
+          </button>
         </form>
         <div role="status">
           {brief && (
@@ -125,7 +128,7 @@ export default function Contact() {
                 copy the message and send it to {company.email}.
               </p>
               <pre>{brief}</pre>
-              <button type="button" className="link" onClick={copy}>Copy message</button>
+              <button type="button" className="text-link" onClick={copy}>Copy message</button>
             </div>
           )}
         </div>
