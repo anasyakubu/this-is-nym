@@ -1,54 +1,63 @@
-import { company } from "../content";
-import Closing from "../sections/Closing";
+import code from "../assets/photos/code.webp";
+import developers from "../assets/photos/developers.webp";
+import meeting from "../assets/photos/meeting.webp";
+import CallToAction from "../sections/CallToAction";
+
+const beliefs = [
+  {
+    name: "Learn the work first",
+    text: "We spend time with the people who will use the system before we design it. They know things a brief leaves out.",
+  },
+  {
+    name: "Keep it simple",
+    text: "The right tool beats the newest one. We add complexity only when the job needs it.",
+  },
+  {
+    name: "Leave it maintainable",
+    text: "Someone will open this code years from now. We write it so they can understand it.",
+  },
+];
 
 export default function About() {
   return (
     <>
-      <section className="about wrap">
-        <h1>About NYM</h1>
-        <div className="about-text">
+      <section className="about-head wrap centre">
+        <h1>A software company from Kano</h1>
+        <p>
+          NYM Technologies Limited builds custom software, websites, AI tools and robotics for
+          organisations across Nigeria, along with products of its own.
+        </p>
+      </section>
+      <div className="about-photos wrap">
+        <img src={developers} alt="Two developers working through code together" />
+        <img src={code} alt="Someone writing code on a laptop" />
+        <img src={meeting} alt="A team meeting around a long table" />
+      </div>
+      <section className="wrap split about-story">
+        <h2>We build for clients, and for ourselves</h2>
+        <div>
           <p>
-            NYM Technologies Limited is a software company on Zoo Road in Kano. We write software for
-            schools, clinics and businesses, and we run products of our own.
+            Schools, clinics, a fashion house and other businesses have come to us with a problem and
+            left with software that solves it.
           </p>
           <p>
-            A lot of our work is for schools. MyGradeCard handles results, fees and records. Attnd
-            takes attendance at the gate. Bradford College Kano has its own app, which we built.
-          </p>
-          <p>
-            Running our own products teaches us what our clients live with after launch: the network
-            that drops, the parent with an old phone, the teacher with forty results to enter before
-            Friday. We build for that from the start.
-          </p>
-          <p>
-            We also build websites, AI tools and robotics, and we advise on what's worth building at
-            all. Sometimes the answer is to buy something that already exists.
+            In between, we made MyGradeCard, KiddoAlert, Proptter and Mall84. Running your own
+            products teaches you what clients live with after launch day.
           </p>
         </div>
-        <dl className="about-facts">
-          <div>
-            <dt>Office</dt>
-            <dd>{company.address.map((l) => <span key={l}>{l}</span>)}</dd>
-          </div>
-          <div>
-            <dt>Phone</dt>
-            <dd><a className="link" href={company.phoneHref}>{company.phone}</a></dd>
-          </div>
-          <div>
-            <dt>Email</dt>
-            <dd><a className="link" href={`mailto:${company.email}`}>{company.email}</a></dd>
-          </div>
-          <div>
-            <dt>Our apps</dt>
-            <dd>
-              <a className="link" href={company.appStore} target="_blank" rel="noreferrer">
-                NYM on the App Store
-              </a>
-            </dd>
-          </div>
-        </dl>
       </section>
-      <Closing />
+      <section className="wrap beliefs">
+        <h2>How we like to work</h2>
+        <div>
+          {beliefs.map((b) => (
+            <article key={b.name}>
+              <h3>{b.name}</h3>
+              <p>{b.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <CallToAction />
     </>
   );
 }

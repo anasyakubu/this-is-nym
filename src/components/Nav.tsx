@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import Button from "./Button";
 import Logo from "./Logo";
 
 const links = [
-  { to: "/#work", label: "Work" },
-  { to: "/#clients", label: "Clients" },
+  { to: "/#products", label: "Products" },
   { to: "/#services", label: "Services" },
+  { to: "/#work", label: "Who we work with" },
 ];
 
 export default function Nav() {
@@ -43,7 +44,7 @@ export default function Nav() {
             </Link>
           ))}
           <NavLink to="/about">About</NavLink>
-          <NavLink to="/contact">Contact</NavLink>
+          <Button to="/contact">Start a project</Button>
         </nav>
       </div>
     </header>

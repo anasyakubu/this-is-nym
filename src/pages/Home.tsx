@@ -1,17 +1,23 @@
+import CallToAction from "../sections/CallToAction";
 import Clients from "../sections/Clients";
-import Closing from "../sections/Closing";
 import Hero from "../sections/Hero";
+import Products from "../sections/Products";
+import Questions from "../sections/Questions";
 import Services from "../sections/Services";
+import Statement from "../sections/Statement";
 import Work from "../sections/Work";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Work />
       <Clients />
+      <Statement />
+      <Products />
       <Services />
-      <Closing />
+      <Work />
+      <Questions />
+      <CallToAction />
     </>
   );
 }

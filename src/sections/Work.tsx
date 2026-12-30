@@ -1,82 +1,109 @@
-import bradfordScreen from "../assets/screens/bradford.webp";
-import lesson from "../assets/screens/lesson.webp";
-import web from "../assets/screens/mygradecard-web.webp";
-import { links, otherProducts } from "../content";
-import OfflineDemo from "./OfflineDemo";
+import { useCallback, useEffect, useRef } from "react";
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
+import Button from "../components/Button";
+import { sectors, steps } from "../content";
+import { useMedia, useReducedMotion } from "../lib/hooks";
 
-const Out = ({ href, children }: { href: string; children: string }) => (
-  <a className="link" href={href} target="_blank" rel="noreferrer">{children}</a>
-);
+const N = sectors.length;
 
+/** Photos on the inside of a cylinder. Scroll, drag or use the buttons to turn it. */
 export default function Work() {
+  const wall = useRef<HTMLUListElement>(null);
+  const turn = useRef({ value: 0, target: 0, frame: 0 });
+  const drag = useRef<number | null>(null);
+  const still = useReducedMotion();
+  const narrow = useMedia("(max-width: 899px)");
+  const step = narrow ? 20 : 17;
+  const radius = narrow ? 470 : 790;
+
+  const render = useCallback(() => {
+    const t = turn.current;
+    t.value += still ? t.target - t.value : (t.target - t.value) * 0.1;
+    const items = wall.current?.children;
+    if (items)
+      for (let i = 0; i < N; i++) {
+        const slot = ((((i - t.value + N / 2) % N) + N) % N) - N / 2;
+        const el = items[i] as HTMLElement;
+        el.style.transform = `translateZ(${radius}px) rotateY(${-slot * step}deg) translateZ(${-radius}px)`;
+        el.style.opacity = String(Math.min(1, Math.max(0, (N / 2 - Math.abs(slot)) * 3)));
+      }
+    t.frame = Math.abs(t.target - t.value) > 0.001 ? requestAnimationFrame(render) : 0;
+  }, [radius, step, still]);
+
+  const move = useCallback(
+    (by: number) => {
+      turn.current.target += by;
+      if (!turn.current.frame) turn.current.frame = requestAnimationFrame(render);
+    },
+    [render],
+  );
+
+  useEffect(() => {
+    const t = turn.current;
+    render();
+    return () => {
+      cancelAnimationFrame(t.frame);
+      t.frame = 0;
+    };
+  }, [render]);
+
+  useEffect(() => {
+    if (still) return;
+    let last = window.scrollY;
+    const onScroll = () => {
+      const delta = window.scrollY - last;
+      last = window.scrollY;
+      const r = wall.current!.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) move(delta / 480);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [move, still]);
+
+  const release = () => (drag.current = null);
+
   return (
-    <div id="work">
-      <section className="case wrap">
-        <div className="case-text">
-          <h2>MyGradeCard</h2>
-          <p>
-            A school's results, fees, records and lessons in one system. Teachers compile results,
-            parents see them and pay from home, and students open lessons and quizzes on a phone.
-          </p>
-          <p className="case-links">
-            <Out href={links.mygradecard}>Visit MyGradeCard</Out>
-            <Out href={links.mygradecardIos}>App Store</Out>
-          </p>
-        </div>
-        <div className="case-shots">
-          <img src={web} width={1440} height={1080} loading="lazy" alt="The MyGradeCard sign-in page in a browser" />
-          <img src={lesson} width={948} height={2074} loading="lazy" alt="A lesson in the MyGradeCard app, with an audio player and a button to save it for offline use" />
-        </div>
-      </section>
-
-      <section className="attnd">
-        <div className="wrap">
-          <div className="attnd-text">
-            <h2>The network drops. The gate keeps moving.</h2>
-            <div>
-              <p>
-                Attnd is our attendance kiosk. Students and staff scan their ID on the way in and
-                out. If the connection goes, it saves each scan and sends them when it's back.
-              </p>
-              <p>Try it: turn the network off, scan a few cards, then turn it on again.</p>
-              <p className="case-links">
-                <Out href={links.attndIos}>App Store</Out>
-                <Out href={links.attndAndroid}>Google Play</Out>
-              </p>
-            </div>
-          </div>
-          <OfflineDemo />
-          <p className="attnd-note">A demonstration of how Attnd works. The names are made up.</p>
-        </div>
-      </section>
-
-      <section className="bradford">
-        <div className="wrap">
-          <div>
-            <h2>Bradford Connect</h2>
-            <p>
-              Bradford College Kano has its own app, under its own name, and we built it. Students, parents and
-              staff check results, read announcements, apply and reach the school portal from it.
-            </p>
-            <p className="case-links">
-              <Out href={links.bradfordIos}>App Store</Out>
-            </p>
-          </div>
-          <img src={bradfordScreen} width={902} height={1954} loading="lazy" alt="The Bradford Connect home screen, with buttons for results, applications, news, gallery and the school portal" />
-        </div>
-      </section>
-
-      <section className="others wrap" aria-label="More of our products">
-        {otherProducts.map((p) => (
-          <article key={p.name}>
-            <img src={p.logo} alt="" loading="lazy" />
-            <div>
-              <h3>{p.name}</h3>
-              <p>{p.text}</p>
-            </div>
-          </article>
+    <section id="work" className="work">
+      <div className="centre wrap">
+        <h2>Made for places where people are busy</h2>
+        <p>Classrooms, front desks, shop floors and store rooms. That is where our software lives.</p>
+        <Button to="/contact" tone="light">Tell us about yours</Button>
+      </div>
+      <div
+        className="wall"
+        onPointerDown={(e) => {
+          drag.current = e.clientX;
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={(e) => {
+          if (drag.current === null) return;
+          move((drag.current - e.clientX) / (narrow ? 150 : 230));
+          drag.current = e.clientX;
+        }}
+        onPointerUp={release}
+        onPointerCancel={release}
+      >
+        <ul ref={wall}>
+          {sectors.map((s) => (
+            <li key={s.name}>
+              <img src={s.photo} alt={s.alt} draggable={false} loading="lazy" />
+              <span>{s.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="wall-controls">
+        <button type="button" onClick={() => move(-1)} aria-label="Turn left"><FiArrowLeft /></button>
+        <button type="button" onClick={() => move(1)} aria-label="Turn right"><FiArrowRight /></button>
+      </div>
+      <ol className="steps wrap">
+        {steps.map((s, i) => (
+          <li key={s.name}>
+            <h3><span>#0{i + 1}</span> {s.name}</h3>
+            <p>{s.text}</p>
+          </li>
         ))}
-      </section>
-    </div>
+      </ol>
+    </section>
   );
 }
