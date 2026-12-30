@@ -1,23 +1,23 @@
-import CallToAction from "../sections/CallToAction";
-import Clients from "../sections/Clients";
+import AboutStrip from "../sections/AboutStrip";
+import Closing from "../sections/Closing";
+import Features from "../sections/Features";
 import Hero from "../sections/Hero";
-import Products from "../sections/Products";
-import Questions from "../sections/Questions";
+import Overview from "../sections/Overview";
 import Services from "../sections/Services";
-import Statement from "../sections/Statement";
-import Work from "../sections/Work";
+import Showcase from "../sections/Showcase";
+import Why from "../sections/Why";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Clients />
-      <Statement />
-      <Products />
+      <Showcase />
+      <Overview />
+      <AboutStrip />
+      <Features />
       <Services />
-      <Work />
-      <Questions />
-      <CallToAction />
+      <Why />
+      <Closing />
     </>
   );
 }

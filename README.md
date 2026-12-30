@@ -1,8 +1,6 @@
 # NYM Technologies website
 
-The site for NYM Technologies Limited, a software company in Kano, Nigeria.
-
-React, TypeScript and Vite. Styles are in `src/index.css`.
+The site for NYM Technologies Limited, a software company in Kano, Nigeria. Built with React, TypeScript and Vite.
 
 ## Run it
 
@@ -17,13 +15,11 @@ npm run dev
 
 | To change | Edit |
 | --- | --- |
-| Contact details, products, services, clients, FAQ | `src/content.ts` |
+| Phone, email, address, products, services, clients | `src/content.ts` |
 | Home page sections | `src/sections/` |
 | About, Contact and 404 pages | `src/pages/` |
-| Product phone screens (sample data) | `src/components/PhoneScreen.tsx` |
-| Hero grid layout for each screen size | the `wide`, `medium` and `small` layouts in `src/sections/Hero.tsx` |
-| Colours and spacing | the variables at the top of `src/index.css` |
+| Colours, type and layout | `src/index.css` |
 
-The contact form opens the visitor's email app with the message filled in. It does not send anything itself.
+App screens in `src/assets/screens` come from NYM's App Store and Google Play listings and the MyGradeCard sign-in page. Photos in `src/assets/photos` are from Unsplash, except `corridor.webp`, which was drawn for this site.
 
-Photos in `src/assets/photos` are from Unsplash.
+The contact form opens the visitor's email app with the message filled in. It does not send anything itself. The email field and the calendar on the home page carry what was entered to that form.

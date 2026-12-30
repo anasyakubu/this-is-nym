@@ -1,12 +1,15 @@
 import { useRef, useState, type FormEvent } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import { FiArrowRight, FiMail, FiPhone } from "react-icons/fi";
-import developers from "../assets/photos/developers.webp";
+import { useLocation } from "react-router-dom";
+import { FiArrowRight, FiMail, FiMapPin, FiPhone } from "react-icons/fi";
+import corridor from "../assets/photos/corridor.webp";
 import { company, services } from "../content";
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 export default function Contact() {
+  // Set by the email field and the calendar on the home page
+  const start = (useLocation().state ?? {}) as { email?: string; day?: string };
   const [service, setService] = useState(services[0]);
   const [errors, setErrors] = useState<Errors>({});
   const [brief, setBrief] = useState<string | null>(null);
@@ -34,6 +37,7 @@ export default function Contact() {
       `Email: ${get("email")}`,
       ...(organisation ? [`Organisation: ${organisation}`] : []),
       `Service: ${service.name}`,
+      ...(start.day ? [`Call me on: ${start.day}`] : []),
       "",
       get("message"),
     ].join("\n");
@@ -64,21 +68,22 @@ export default function Contact() {
 
   return (
     <section className="contact wrap">
-      <aside>
-        <img src={developers} alt="Two developers working through code together" />
-        <div>
-          <a href={`mailto:${company.email}`}><FiMail aria-hidden="true" />{company.email}</a>
-          <a href={company.phoneHref}><FiPhone aria-hidden="true" />{company.phone}</a>
-        </div>
+      <aside className="dark">
+        <img src={corridor} alt="" />
+        <h1>Start a project</h1>
+        <ul>
+          <li><FiPhone aria-hidden="true" /><a href={company.phoneHref}>{company.phone}</a></li>
+          <li><FiMail aria-hidden="true" /><a href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li><FiMapPin aria-hidden="true" /><address>{company.address.join(", ")}</address></li>
+        </ul>
       </aside>
       <div className="contact-main">
-        <h1>Start a project</h1>
-        <p className="contact-lede">
-          Fill this in and your email app opens with the message ready to send.
-        </p>
+        <h2>What do you need built?</h2>
+        <p>Fill this in and your email app opens with the message ready to send.</p>
+        {start.day && <p className="contact-day">We'll call you on <b>{start.day}</b>. Add your phone number to the message.</p>}
         <form ref={form} onSubmit={submit} noValidate>
           <fieldset>
-            <legend>What do you need?</legend>
+            <legend>Kind of work</legend>
             <div className="choices">
               {services.map((s) => (
                 <label key={s.id}>
@@ -107,18 +112,15 @@ export default function Contact() {
           </div>
           <div className="field">
             <label htmlFor="email">Email</label>
-            <input id="email" name="email" type="email" autoComplete="email" {...describe("email")} />
+            <input id="email" name="email" type="email" defaultValue={start.email} autoComplete="email" {...describe("email")} />
             {problem("email")}
           </div>
           <div className="field">
-            <label htmlFor="message">What slows your team down?</label>
+            <label htmlFor="message">Describe it in your own words</label>
             <textarea id="message" name="message" rows={5} {...describe("message")} />
             {problem("message")}
           </div>
-          <button type="submit" className="pill pill-ink">
-            Open in email
-            <span className="pill-badge" aria-hidden="true"><FiArrowRight /></span>
-          </button>
+          <button type="submit" className="btn">Open in email <FiArrowRight aria-hidden="true" /></button>
         </form>
         <div role="status">
           {brief && (

@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/google-sans-flex'
+import '@fontsource-variable/host-grotesk'
 import App from './App.tsx'
 import './index.css'
 
